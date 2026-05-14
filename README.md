@@ -1,4 +1,4 @@
-# Auto Picture-in-Picture Toggle
+# 自动画中画
 
 一个适用于 Chromium 系浏览器的用户脚本：离开正在播放视频的标签页时，自动尝试进入画中画；如果浏览器拦截自动触发，也可以用一个快捷键手动切换。
 
@@ -8,7 +8,8 @@
 
 - 离开当前视频标签页时，自动尝试进入画中画。
 - 自动选择页面里最可能正在播放的那个视频。
-- 提供一个快捷键用于手动切换画中画。
+- 提供一个中文图形设置页面，可以录入快捷键。
+- 返回原视频标签页时，可以自动退出画中画。
 - 在输入框、文本框、可编辑区域里不会拦截按键。
 - 如果 Chromium 拦截自动画中画，会静默失败，不弹窗打扰。
 
@@ -22,9 +23,20 @@
 ## 使用
 
 - 播放视频时离开当前标签页：脚本会尝试自动进入画中画。
+- 回到原视频标签页：默认会自动退出画中画。
 - 按 `Alt + P`：手动切换画中画。
 
 如果画中画已经开启，`Alt + P` 会退出画中画；如果还没开启，`Alt + P` 会给当前页面里最合适的视频开启画中画。
+
+## 图形设置
+
+在 Tampermonkey 或 Violentmonkey 的脚本菜单里打开“自动画中画设置”。
+
+设置页面里可以：
+
+- 录入新的画中画快捷键。
+- 恢复默认快捷键 `Alt + P`。
+- 开启或关闭“返回原标签页时自动退出画中画”。
 
 ## Chromium 限制
 
@@ -48,15 +60,11 @@ helium://flags/#browser-initiated-automatic-picture-in-picture
 
 ## 快捷键
 
-默认快捷键在脚本顶部：
-
-```js
-const HOTKEY_TOGGLE_PIP = { altKey: true, shiftKey: false, code: "KeyP" };
-```
-
-如果 `Alt + P` 和你的浏览器或系统快捷键冲突，可以自己改这里。
+默认快捷键是 `Alt + P`。如果和你的浏览器或系统快捷键冲突，可以在“自动画中画设置”里重新录入。
 
 ## English
+
+# Auto Picture-in-Picture Toggle
 
 A small userscript for Chromium-based browsers that tries to enter Picture-in-Picture automatically when you leave a video tab, with a simple manual toggle hotkey as a fallback.
 
@@ -66,7 +74,8 @@ It is useful for browsers where automatic Picture-in-Picture only works on some 
 
 - Automatically tries to enter Picture-in-Picture when the current tab becomes hidden.
 - Picks the most likely active video on the page.
-- Provides one hotkey for manual Picture-in-Picture toggle.
+- Provides a Chinese settings panel for recording the manual Picture-in-Picture hotkey.
+- Can automatically exit Picture-in-Picture when returning to the original video tab.
 - Ignores text fields and editable areas so normal typing is not interrupted.
 - Fails silently when Chromium blocks automatic Picture-in-Picture.
 
@@ -80,9 +89,16 @@ It is useful for browsers where automatic Picture-in-Picture only works on some 
 ## Usage
 
 - Leave a video tab while a video is playing: the script will try to enter Picture-in-Picture automatically.
+- Return to the original video tab: the script exits Picture-in-Picture by default.
 - Press `Alt + P`: toggle Picture-in-Picture manually.
 
 If Picture-in-Picture is already open, `Alt + P` exits it. If it is not open, `Alt + P` opens it for the best available video.
+
+## Settings Panel
+
+Open “自动画中画设置” from your userscript manager menu.
+
+The settings panel lets you record a new hotkey, restore the default `Alt + P`, and toggle whether Picture-in-Picture exits when you return to the original tab.
 
 ## Chromium Limitation
 
@@ -106,10 +122,4 @@ helium://flags/#browser-initiated-automatic-picture-in-picture
 
 ## Hotkey
 
-The default hotkey is defined near the top of the script:
-
-```js
-const HOTKEY_TOGGLE_PIP = { altKey: true, shiftKey: false, code: "KeyP" };
-```
-
-You can change it if your browser or operating system already uses `Alt + P`.
+The default hotkey is `Alt + P`. You can change it from the settings panel if your browser or operating system already uses that shortcut.
