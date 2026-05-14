@@ -38,6 +38,11 @@
 - 恢复默认快捷键 `Alt + P`。
 - 开启或关闭“返回原标签页时自动退出画中画”。
 
+
+## YouTube 与浏览器自动画中画
+
+如果浏览器自己的自动画中画已经对 YouTube 生效，脚本不会在你返回 YouTube 标签页时强行关闭浏览器自己打开的画中画。这样可以避免 YouTube 页面显示仍在使用画中画、但小窗已经消失的状态不同步问题。
+
 ## Chromium 限制
 
 Chromium 通常要求页面调用 `requestPictureInPicture()` 前必须有一次近期的用户操作。因此，有些网站上完全自动的画中画仍然会被浏览器拦截。
@@ -99,6 +104,11 @@ If Picture-in-Picture is already open, `Alt + P` exits it. If it is not open, `A
 Open “自动画中画设置” from your userscript manager menu.
 
 The settings panel lets you record a new hotkey, restore the default `Alt + P`, and toggle whether Picture-in-Picture exits when you return to the original tab.
+
+
+## YouTube And Browser Auto PiP
+
+When the browser's own automatic Picture-in-Picture already works on YouTube, this script avoids closing Picture-in-Picture windows that it did not open itself. This prevents YouTube from getting stuck in a state where the page still thinks Picture-in-Picture is active after the window disappears.
 
 ## Chromium Limitation
 

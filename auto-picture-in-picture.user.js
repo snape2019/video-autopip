@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         自动画中画
 // @namespace    https://local.codex/auto-picture-in-picture
-// @version      1.1.0
+// @version      1.1.1
 // @description  离开视频标签页时自动尝试进入画中画，并提供中文设置页面和快捷键切换。
 // @match        *://*/*
 // @grant        GM_getValue
@@ -27,6 +27,7 @@
   let hotkey = loadHotkey();
   let exitOnReturn = GM_getValue(STORE_EXIT_ON_RETURN, true);
   let lastUserActivationAt = 0;
+  let autoPipOpenedByScript = false;
   let settingsRoot = null;
 
   function loadHotkey() {
@@ -117,12 +118,14 @@
     try {
       if (document.pictureInPictureElement) {
         await document.exitPictureInPicture();
+        autoPipOpenedByScript = false;
         return true;
       }
 
       const video = findBestVideo();
       if (!video) return false;
       await video.requestPictureInPicture();
+      autoPipOpenedByScript = false;
       return true;
     } catch {
       return false;
@@ -139,6 +142,7 @@
 
     try {
       await video.requestPictureInPicture();
+      autoPipOpenedByScript = true;
     } catch {
       // Chromium 经常会因为没有近期用户操作而拒绝自动画中画，这里保持安静。
     }
@@ -148,9 +152,11 @@
     if (!exitOnReturn) return;
     if (document.hidden) return;
     if (!document.pictureInPictureElement) return;
+    if (!autoPipOpenedByScript) return;
 
     try {
       await document.exitPictureInPicture();
+      autoPipOpenedByScript = false;
     } catch {
       // 页面返回时退出失败不需要打扰用户。
     }
@@ -267,6 +273,10 @@
 
     document.documentElement.append(settingsRoot);
   }
+
+  document.addEventListener("leavepictureinpicture", () => {
+    autoPipOpenedByScript = false;
+  });
 
   document.addEventListener("pointerdown", rememberUserActivation, true);
   document.addEventListener("keydown", rememberUserActivation, true);
